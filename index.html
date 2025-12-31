@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS --- */
+        :root {
+            --color-principal: #e91e63;
+            --color-fondo: #fff0f5;
+            --texto-oscuro: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--texto-oscuro);
+            text-align: center;
+        }
+
+        header {
+            padding: 50px 20px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--color-principal);
+            margin: 0;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .gallery {
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:nth-child(odd) { transform: rotate(-2deg); }
+        .photo-card:nth-child(even) { transform: rotate(2deg); }
+
+        .photo-card:hover {
+            transform: scale(1.02) rotate(0deg);
+            z-index: 10;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        .message-section {
+            padding: 50px 20px;
+            background: white;
+            margin-top: 30px;
+            min-height: 200px; /* Para que no salte feo al cambiar */
+        }
+
+        /* Estilo para el botón */
+        .btn-love {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 35px;
+            background-color: var(--color-principal);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-love:active {
+            transform: scale(0.95);
+        }
+
+        /* Clase para ocultar cosas */
+        .oculto {
+            display: none;
+        }
+        
+        /* Animación suave para cuando aparece el texto */
+        .aparecer {
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hola, Amor ❤️</h1>
+        <p class="subtitle">Tengo 5 recuerdos especiales para ti...</p>
+    </header>
+
+    <main class="gallery">
+        
+        <div class="photo-card">
+            <img src="img/quinta.jpeg" alt="Primera Foto"> 
+            <div class="caption">Me encanto ese dia</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="img/segunda.jpg" alt="Segunda Foto">
+            <div class="caption">Que bonito</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="img/tercera.jpeg" alt="Tercera Foto">
+            <div class="caption">Hermoso día</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="img/cuarta.jpeg" alt="Cuarta Foto">
+            <div class="caption">Que rico!!</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="img/primera.jpeg" alt="Quinta Foto">
+            <div class="caption">Que rico tambien!! jeje</div>
+        </div>
+
+    </main>
+
+    <section class="message-section">
+        
+        <button id="botonSorpresa" class="btn-love" onclick="mostrarMensaje()">
+            Presiona aquí si te gustó ❤️
+        </button>
+
+        <div id="mensajeFinal" class="oculto">
+            <h2>¡Es Broma! 🤭</h2>
+            <p style="font-size: 1.3rem; margin-top: 10px;">Este no es el regalo...</p>
+            
+            <h1 style="color: #e91e63; margin-top: 30px; font-size: 2.5rem;">
+                🙈 Cierra los ojos 🙈
+            </h1>
+        </div>
+
+    </section>
+
+    <script>
+        function mostrarMensaje() {
+            // 1. Ocultamos el botón
+            document.getElementById('botonSorpresa').style.display = 'none';
+            
+            // 2. Mostramos el mensaje oculto con una animación suave
+            var mensaje = document.getElementById('mensajeFinal');
+            mensaje.style.display = 'block';
+            mensaje.classList.add('aparecer');
+        }
+    </script>
+
+</body>
+</html>
